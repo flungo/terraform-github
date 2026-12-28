@@ -14,8 +14,8 @@ Until the App is in place, rotate the PAT on or before expiry.
 | Type | Fine-grained PAT — `flungo` account, **all repositories** |
 | Permissions | Repository → **Administration: Read and write**, **Secrets: Read and write**, **Metadata: Read-only** |
 | Actions secret | `FLUNGO_GITHUB_TOKEN` (repo secret) → env `TF_VAR_github_token` |
-| Expiry | 90 days |
-| Expiry notices | GitHub emails 7 days and 1 day before expiry, and again when it expires |
+| Expiry | 1 year — a custom date one year ahead (GitHub allows up to 366 days for a fine-grained PAT with a set expiry) |
+| Expiry notices | GitHub emails 7 days and 1 day before expiry, and again when it expires — too late to be the only warning, so step 6 below sets a reminder 120 days ahead |
 
 > **Permissions grow with scope.**
 > The current set covers everything managed today: **Administration** for repository settings and rulesets (`github_repository`, `github_repository_ruleset` — branch protection included), **Secrets** for the shared Actions secrets written to managed repos (`github_actions_secret`), and **Metadata**, which is always required.
@@ -29,11 +29,13 @@ Until the App is in place, rotate the PAT on or before expiry.
 
 ## Rotation procedure
 
-1. Create a new fine-grained PAT named `terraform-github-flungo` for the `flungo` account, **all repositories**, with the permissions above and a 90-day expiry (regenerate the existing token, or create-and-swap).
+1. Create a new fine-grained PAT named `terraform-github-flungo` for the `flungo` account, **all repositories**, with the permissions above and an expiry one year ahead (**Expiration → Custom**; regenerate the existing token, or create-and-swap).
 2. Update the **`FLUNGO_GITHUB_TOKEN`** repository secret (**Settings → Secrets and variables → Actions**) with the new value.
 3. Verify: trigger the `Terraform` workflow via `workflow_dispatch` (`plan`) and confirm it authenticates and plans without error.
 4. Revoke / delete the old token.
 5. Record the rotation in the table below.
+6. Create a reminder to rotate the token again, due **120 days before the new expiry**, linking this runbook.
+   Use a task manager rather than anything that depends on this repo's CI or on email, since those are what fail when the token lapses.
 
 ## Rotation record
 
