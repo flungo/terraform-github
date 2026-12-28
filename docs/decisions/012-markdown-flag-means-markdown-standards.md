@@ -1,7 +1,9 @@
 # ADR-012: The `markdown` flag means "follows Fabrizio's Markdown standards"
 
 - **Date:** 2026-08-01
-- **Status:** Accepted
+- **Status:** Superseded by ADR-013, ADR-014
+
+> Superseded by [ADR-013](013-markdown-flag-attaches-the-token-and-requires-the-checks.md) (what the flag does) and [ADR-014](014-markdown-flag-defaults-to-true.md) (its default), which restate these decisions on current facts.
 
 ## Context
 
