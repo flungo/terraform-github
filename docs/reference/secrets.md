@@ -16,7 +16,7 @@ Secrets written to *other* repos (below) carry no such circularity and are Terra
 ## Shared secrets written to managed repos
 
 `modules/repository-secrets` attaches the fleet's common Actions secrets to each managed repository ([ADR-005](../decisions/005-shared-secrets-module.md)).
-Neither is universal: each is gated on the flag asserting that the repo follows the standard whose workflows read it, so a credential is never attached where nothing consumes it ([ADR-010](../decisions/010-terraform-flag-means-terraform-standards.md), [ADR-012](../decisions/012-markdown-flag-means-markdown-standards.md)).
+Neither is universal: each is gated on the flag asserting that the repo follows the standard whose workflows read it, so a credential is never attached where nothing consumes it ([ADR-010](../decisions/010-terraform-flag-means-terraform-standards.md), [ADR-013](../decisions/013-markdown-flag-attaches-the-token-and-requires-the-checks.md)).
 
 | Secret written | Where | Source value |
 | --- | --- | --- |
