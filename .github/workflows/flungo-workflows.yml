@@ -5,7 +5,10 @@ on:
   workflow_dispatch:
 jobs:
   flungo-workflows:
+    # actions: write is for the keepalive job, which refreshes every workflow
+    # ahead of GitHub's 60-day inactivity deadline.
     permissions:
       contents: read
       issues: write
+      actions: write
     uses: flungo/github-workflows/.github/workflows/flungo-workflows.yml@v2

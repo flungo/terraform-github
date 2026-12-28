@@ -1,0 +1,20 @@
+# Unscheduled caller for flungo/github-workflows' flungo-workflows.yml: on every
+# pull request and push, switch back on any workflow GitHub disabled for
+# inactivity. It has no schedule, so GitHub never disables it. See
+# flungo/github-workflows docs/runbooks/adopting-flungo-workflows.md.
+name: flungo/github-workflows (keepalive)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  flungo-workflows:
+    # issues: write is never used here — the version check skips itself on
+    # these events — but GitHub validates the reusable job's request anyway.
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    uses: flungo/github-workflows/.github/workflows/flungo-workflows.yml@claude/project-thread-0yt9ga
